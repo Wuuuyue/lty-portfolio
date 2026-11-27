@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="96 条原始信息筛出 40 个岗位，245 人进群，87 次成功匹配">
+  <title>校园兼职匹配台 · 李天宇</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>李天宇<span class="brand-note">作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#works">项目</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="project-hero dark">
+      <div class="wrap">
+        <a class="back" href="index.html#works">← 项目索引</a>
+        <h1>校园兼职匹配台</h1>
+        <p class="lead">校园兼职信息散在闲鱼、公众号和二手群里，学生问得最多的一句是「有没有周末能做的」。把 96 条原始信息按规则筛成 40 个岗位、配一个「空闲时间」字段之后，245 人进群，87 次成功匹配。</p>
+      </div>
+    </section>
+    <div class="wrap case-layout">
+      <aside class="case-rail">
+        <dl class="project-meta"><div><dt>时间</dt><dd>2025.10 – 2026.01</dd></div><div><dt>角色</dt><dd>独立完成</dd></div><div><dt>工具</dt><dd>双表结构 · 5 条审核规则 · 每周复盘</dd></div></dl>
+        <nav class="toc" aria-label="本页目录"><a href="#context">背景与约束</a><a href="#method">我做了什么</a><a href="#data">数据</a><a href="#deliverables">交付物</a><a href="#reflection">判断与反思</a></nav>
+      </aside>
+      <article class="case-content" aria-label="项目详情">
+        <section class="case-section" id="context">
+<h2>背景与约束</h2>
+<p>学生找兼职的真实痛点不是「信息少」，是「信息不可信、时间对不上」。转发来的岗位常常已经招满、地点在两小时外、或者根本是中介。</p>
+<p>约束：一，我不能替学生背书，岗位必须能追溯到来源；二，一个人维护，每周投入不超过 4 小时；三，群不能变成广告群，否则人会退。</p>
+</section>
+<section class="case-section" id="method">
+<h2>我做了什么</h2>
+<p>采集 96 条原始信息，逐条按 5 条规则审核：坐班时间与课表冲突、无明确雇主或资质、时薪低于本地底线、地点单程超过 90 分钟、信息不全（缺时间或缺地点）。剔除 56 条，40 个岗位入库。每条剔除都写明原因，学生问「为什么不发这个」时能直接答。</p>
+<p>双表结构：岗位库（40 条，含时段、地点、时薪、结算方式、招人数）与空闲时间库（学生自填可用时段）。匹配靠两件事——时段重叠、地点可通勤，不靠岗位类型。</p>
+<p>每个岗位记「累计匹配人数」，接近招人数量就从推荐列表撤下，避免一个岗位被反复推、学生反复扑空。</p>
+<aside class="callout"><h3>第一次失败</h3><p>第一版按「岗位类型」推荐，学生反馈「推的都不是我空闲的时候」。当时 87 次匹配里有 21 次是学生报名后才发现时间冲突。改成先问空闲时段再推之后，冲突报名降到个位数。</p></aside>
+<p>每周复盘一次：这周新采集多少、剔除多少、哪个岗位被问得最多、哪个渠道来的岗位最靠谱。</p>
+</section>
+<section class="case-section" id="data">
+<h2>数据</h2>
+<div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="data-table-1">
+        <table>
+          <caption id="data-table-1">表 1 · 从采集到入库的漏斗</caption>
+          <thead><tr><th scope="col">环节</th><th scope="col">数量</th><th scope="col">说明</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">原始采集</th><td>96 条</td><td>闲鱼、公众号转载、本地兼职群</td></tr>
+          <tr><th scope="row">审核剔除</th><td>56 条</td><td>按 5 条规则，逐条记原因</td></tr>
+          <tr><th scope="row">入库岗位</th><td>40 个</td><td>可追溯来源、时段明确</td></tr>
+          <tr><th scope="row">进群人数</th><td>245 人</td><td>活跃与沉默都在内</td></tr>
+          <tr><th scope="row">成功匹配</th><td>87 次</td><td>学生与岗位确认对接</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">剔除率 58%。这个比例本身就是结论：转发来的兼职信息里，超过一半不能直接给学生。</p>
+    </div>
+<div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="data-table-2">
+        <table>
+          <caption id="data-table-2">表 2 · 剔除原因分布（56 条）</caption>
+          <thead><tr><th scope="col">原因</th><th scope="col">条数</th><th scope="col">占比</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">坐班时间与课表冲突</th><td>18</td><td>32%</td></tr>
+          <tr><th scope="row">无明确雇主或资质</th><td>14</td><td>25%</td></tr>
+          <tr><th scope="row">时薪低于本地底线</th><td>11</td><td>20%</td></tr>
+          <tr><th scope="row">地点单程超过 90 分钟</th><td>8</td><td>14%</td></tr>
+          <tr><th scope="row">信息不全</th><td>5</td><td>9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">前两项加起来 57%，说明最大问题不是「岗位少」，是「岗位不靠谱」。</p>
+    </div>
+<div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="data-table-3">
+        <table>
+          <caption id="data-table-3">表 3 · 岗位与匹配概况</caption>
+          <thead><tr><th scope="col">指标</th><th scope="col">数值</th><th scope="col">说明</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">岗位类型</th><td>长期 / 短期</td><td>长期以托管、客服、助教为主；短期以展会、传单、活动执行为主</td></tr>
+          <tr><th scope="row">时薪区间</th><td>18 – 40 元/时</td><td>40 个岗位中的最低与最高</td></tr>
+          <tr><th scope="row">报名记录</th><td>294 条</td><td>含私聊报名与群内接龙两个渠道</td></tr>
+          <tr><th scope="row">成功匹配</th><td>87 次</td><td>报名到匹配的转化约 29.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">转化率 = 87 ÷ 294。低的原因是同一学生会报多个岗位，以及部分岗位在报名时已招满。</p>
+    </div>
+<figure class="flow-figure"><figcaption>图 1 · 采集到匹配</figcaption><ol class="flow flow-funnel"><li>96 条原始信息</li><li>5 条规则审核</li><li>40 个岗位入库</li><li>294 条报名</li><li>87 次匹配</li></ol></figure>
+<div class="screenshot" data-fill="screenshot-parttime-list">图 2 · 岗位列表页（界面截图）</div>
+</section>
+<section class="case-section" id="deliverables">
+<h2>交付物</h2>
+<ul class="outputs"><li>岗位库 40 条：时段、地点、时薪、结算方式、招人数、累计匹配数</li><li>原始信息台账 96 条：来源、审核结论、剔除原因</li><li>报名与匹配记录：报名渠道、结果、对应匹配编号</li><li>5 条审核规则文档与每周复盘记录</li></ul>
+</section>
+<section class="case-section" id="reflection">
+<h2>判断与反思</h2>
+<p>这件事做到后面我发现，瓶颈从来不是信息量。96 条信息如果全发出去，学生反而更找不到——真正稀缺的字段是「我什么时候有空」，而这个字段只有学生自己能填，他不填，匹配就无从谈起。</p>
+<p>剔掉 58% 是需要勇气的：短期看群里的「岗位数」变少了，长期看学生不再扑空，退群率降下来了。审核结论写清原因这一步很土，但它是「凭什么你能筛」的唯一凭据。</p>
+<p>局限：只覆盖一个校区；岗位来源靠个人渠道，不可规模化；87 次匹配没有跟踪后续「干了多久」，所以「匹配成功」不等于「体验好」。</p>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <p>李天宇 · 华东理工大学 计算机科学与技术 · 2028 届</p>
+      <p class="contact">3184389253@qq.com</p>
+    </div>
+  </footer>
+</body>
+</html>

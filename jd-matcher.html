@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一份 JD 和一份简历的匹配判断，以前是「我觉得挺合适」，现在是「21/24 一致，单次 ¥0.02，P95 3.1 秒」。结论没变聪明，但变得可复现、可复算、可以给别人看。">
+  <title>JD–简历匹配打分器 · 李天宇</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>李天宇<span class="brand-note">作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#works">项目</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="project-hero dark">
+      <div class="wrap">
+        <a class="back" href="index.html#works">← 项目索引</a>
+        <h1>JD–简历匹配打分器</h1>
+        <p class="lead">逐项判断岗位要求是否有简历证据，再汇总成分数与缺项清单。</p>
+        <dl class="metrics">
+          <div><dt>开发集一致率</dt><dd>87.5%</dd><dd class="metric-note">24 组一致 21 组</dd></div>
+          <div><dt>单次成本</dt><dd>¥0.02</dd><dd class="metric-note">原为 ¥0.06</dd></div>
+          <div><dt>P95 延迟</dt><dd>3.1s</dd><dd class="metric-note">原为 6.8s</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="wrap case-layout">
+      <aside class="case-rail">
+        <dl class="project-meta"><div><dt>时间</dt><dd>2026.03 – 2026.07</dd></div><div><dt>角色</dt><dd>独立完成</dd></div><div><dt>工具</dt><dd>Python · Streamlit · 三家模型 API</dd></div></dl>
+        <nav class="toc" aria-label="本页目录"><a href="#context">背景与约束</a><a href="#method">我做了什么</a><a href="#data">数据</a><a href="#deliverables">交付物</a><a href="#reflection">判断与反思</a></nav>
+      </aside>
+      <article class="case-content" aria-label="项目详情">
+          <section class="case-section" id="context">
+            <h2>背景与约束</h2>
+            <p>投递季同时看十几份 JD，判断「这个岗值不值得为它改一版简历」全靠感觉。改一版简历 40 分钟起，一天下来最多改三份，选择成本比改写成本还高。</p>
+            <p>四个约束：一，我是学生，没有预算，单次成本必须压到几分钱；二，简历里有真实个人信息，不能整份丢给不明来源的第三方服务；三，要在自己的笔记本上跑，不能依赖显卡；四，只做「匹配判断 + 缺什么」，不做自动改写简历——改写涉及取舍，机器改出来的东西我不敢直接投。</p>
+          </section>
+<section class="case-section" id="method">
+            <h2>我做了什么</h2>
+            <p>拆成三段流水线：一，JD 结构化，把岗位描述拆成硬性条件、软性偏好、以及没写出来但能读出来的期望；二，简历证据抽取，把每一句经历对应到它能支撑的条件上；三，逐维度二元判断（满足 / 不满足），最后汇总成分数和一份缺项清单。</p>
+            <p>我按任务难度采用三档模型路由，将单次成本从 ¥0.06 降到 ¥0.02。缓存 JD 结构化结果，再并发跑维度判断，P95 从 6.8s 降到 3.1s。</p>
+            <aside class="callout"><h3>第一次失败</h3><p>最初的设计是让模型直接输出一个「匹配度 82 分」。跑了 30 组，一半分数落在 78 到 88 之间，几乎没有区分度——高不成低不就的分数说明它在猜，不是在判断。改成逐维度二元判断再汇总之后，分数才开始有解释力：我能指着某一项说「这岗就卡在这一点上」。</p></aside>
+          </section>
+<section class="case-section" id="data">
+            <h2>数据</h2>
+            <div class="table-block">
+              <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cost-table">
+                <table>
+                  <caption id="cost-table">表 1 · 两版流程的成本与延迟</caption>
+                  <thead><tr><th scope="col">版本</th><th scope="col">单次成本</th><th scope="col">P95 延迟</th><th scope="col">说明</th></tr></thead>
+                  <tbody><tr><th scope="row">v1 全量强模型</th><td>¥0.06</td><td>6.8 s</td><td>所有步骤同一个模型</td></tr><tr><th scope="row">v2 三档路由 + 缓存</th><td>¥0.02</td><td>3.1 s</td><td>成本 -67%，延迟 -54%</td></tr></tbody>
+                </table>
+              </div>
+              <p class="note">成本按官方价目表逐次累加，取 30 组均值；延迟为同一台笔记本上 30 次调用的 P95。</p>
+            </div>
+            <div class="table-block">
+              <div class="table-scroll" tabindex="0" role="region" aria-labelledby="agreement-table">
+                <table>
+                  <caption id="agreement-table">表 2 · 开发集一致率</caption>
+                  <thead><tr><th scope="col">项目</th><th scope="col">数值</th><th scope="col">说明</th></tr></thead>
+                  <tbody><tr><th scope="row">开发集样本</th><td>24 组</td><td>岗位覆盖互联网 / AI 产品 / 运营三类</td></tr><tr><th scope="row">与人工判断一致</th><td>21 组</td><td>一致率 87.5%</td></tr><tr><th scope="row">分歧</th><td>3 组</td><td>2 组属「边界合适」，1 组我把硬性条件看漏</td></tr></tbody>
+                </table>
+              </div>
+              <p class="note">一致 = 我对同一组的结论（投 / 不投）与工具输出相同。另有 6 组在调参前就冻结，全程未参与修改，只用来看方向。</p>
+            </div>
+            <div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="pipeline-table">
+        <table>
+          <caption id="pipeline-table">表 3 · 三段流水线与模型档位</caption>
+          <thead><tr><th scope="col">步骤</th><th scope="col">做什么</th><th scope="col">输出形态</th><th scope="col">档位</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">① JD 结构化</th><td>拆硬性 / 软性 / 隐含期望</td><td>JSON 字段</td><td>便宜模型</td></tr>
+          <tr><th scope="row">② 简历证据抽取</th><td>每句经历 → 能支撑的条件</td><td>条件 → 证据映射</td><td>中档模型</td></tr>
+          <tr><th scope="row">③ 维度判断</th><td>逐项二元判断后汇总</td><td>分数 + 缺项清单</td><td>强模型</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">只有第 ③ 步用强模型，前两步都是结构化任务，用便宜模型不掉准确率。</p>
+    </div>
+            <figure class="flow-figure">
+              <figcaption>图 1 · 三段流水线</figcaption>
+              <ol class="flow"><li>JD 文本</li><li>结构化</li><li>证据抽取</li><li>维度判断</li><li>分数 + 缺项</li></ol>
+            </figure>
+            <div class="screenshot" data-fill="screenshot-jd-result">图 2 · 打分结果页（界面截图）</div>
+          </section>
+<section class="case-section" id="deliverables">
+            <h2>交付物</h2>
+            <ul class="outputs"><li>Streamlit 页面：粘贴 JD、上传简历、出分数与缺项</li><li>30 组样本 CSV：岗位文本、人工结论、工具结论、分歧原因</li><li>结果表：成本、延迟、一致率逐组记录</li><li>README：跑法、三档路由的判据、已知问题</li></ul>
+          </section>
+<section class="case-section" id="reflection">
+            <h2>判断与反思</h2>
+            <p>主动砍掉的功能：自动改写简历。理由是改写要在一堆真实经历里做取舍，模型不知道哪段是我真正想强调的；它改出来的措辞越漂亮，我越容易在面试里说不出那句话的来历。</p>
+            <p>24 组太小，只能看方向，不能当结论。87.5% 这个数我会一直带着它的样本量一起说。6 组冻结集的意义也在这：如果所有组都参与调参，那这个一致率就是我调出来的，不是它跑出来的。</p>
+            <p>局限：只在中文 JD 上测过，且集中在互联网与 AI 产品两类岗位；跨行业（制造、金融）没测。</p>
+          </section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <p>李天宇 · 华东理工大学 计算机科学与技术 · 2028 届</p>
+      <p class="contact">3184389253@qq.com</p>
+    </div>
+  </footer>
+</body>
+</html>

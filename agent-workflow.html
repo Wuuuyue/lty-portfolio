@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="30 组任务成功率从 73% 提到 90%，人工接管从 6 次降到 2 次">
+  <title>Agent 工作流与工具选型 · 李天宇</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>李天宇<span class="brand-note">作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#works">项目</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="project-hero dark">
+      <div class="wrap">
+        <a class="back" href="index.html#works">← 项目索引</a>
+        <h1>Agent 工作流与工具选型</h1>
+        <p class="lead">同一批 30 组任务，成功率从 22/30 提到 27/30，平均步数从 11 步压到 9 步，需要人工接管从 6 次降到 2 次。提升不来自换模型，来自把「让模型自己决定」改成「把路修好」。</p>
+      </div>
+    </section>
+    <div class="wrap case-layout">
+      <aside class="case-rail">
+        <dl class="project-meta"><div><dt>时间</dt><dd>2026.09 – 2026.11</dd></div><div><dt>角色</dt><dd>独立完成</dd></div><div><dt>工具</dt><dd>Python · 状态机 · 三个自建工具 · 六家平台横评</dd></div></dl>
+        <nav class="toc" aria-label="本页目录"><a href="#context">背景与约束</a><a href="#method">我做了什么</a><a href="#data">数据</a><a href="#deliverables">交付物</a><a href="#reflection">判断与反思</a><a href="#platform-review">开放平台横评</a></nav>
+      </aside>
+      <article class="case-content" aria-label="项目详情">
+        <section class="case-section" id="context">
+<h2>背景与约束</h2>
+<p>想让「查资料 → 算数 → 出结论」这类活自动跑完。这类任务的特点是：中间任何一步错了，最后的结论会错得很自信。</p>
+<p>约束：一，不能长时间无人值守——出错必须能看出错在第几步；二，每一步的输出要落盘，事后能重放；三，只能用免费或低价额度，不烧钱。</p>
+</section>
+<section class="case-section" id="method">
+<h2>我做了什么</h2>
+<p>定三个工具：检索（查资料）、表格计算（算数）、结果校验（检查输出是否自洽）。用固定状态机把三步串起来，每步的输出写成文件，失败进入重试分支。</p>
+<aside class="callout"><h3>第一次失败</h3><p>第一版把「调哪个工具」交给模型自己决定。30 组里 8 组陷入重复调用——同一工具连调四次，其中一组在检索和计算之间来回跳了 11 步还没出结果。平均步数 11 就是这么来的。</p></aside>
+<p>改法不是换更聪明的模型，是收掉自由度：状态机写死顺序，每步只允许一次工具调用，校验不过才允许重试一次。改完成功率 27/30，平均步数 9，人工接管 6 次降到 2 次。</p>
+</section>
+<section class="case-section" id="data">
+<h2>数据</h2>
+<div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="data-table-1">
+        <table>
+          <caption id="data-table-1">表 1 · 同一批 30 组任务的运行结果</caption>
+          <thead><tr><th scope="col">版本</th><th scope="col">成功</th><th scope="col">成功率</th><th scope="col">平均步数</th><th scope="col">人工接管</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">v1 模型自选工具</th><td>22 / 30</td><td>73.3%</td><td>11</td><td>6 次</td></tr>
+          <tr><th scope="row">v2 固定状态机</th><td>27 / 30</td><td>90.0%</td><td>9</td><td>2 次</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">成功 = 输出与预期结论一致且中间步骤无重复调用；人工接管 = 我中途手动介入并改写了某一步输出。</p>
+    </div>
+<div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="data-table-2">
+        <table>
+          <caption id="data-table-2">表 2 · 失败 3 组归类（v2）</caption>
+          <thead><tr><th scope="col">编号</th><th scope="col">断在哪一步</th><th scope="col">原因</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">T-07</th><td>检索</td><td>资料本身不存在，工具返回空，模型未识别空结果</td></tr>
+          <tr><th scope="row">T-19</th><td>表格计算</td><td>单位不统一（万元 / 元），数量级错一位</td></tr>
+          <tr><th scope="row">T-26</th><td>结果校验</td><td>校验规则覆盖不到该题型，误判为通过</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">三类失败都不是模型能力问题，是输入或规则问题——这类错误靠换模型修不掉。</p>
+    </div>
+<figure class="flow-figure"><figcaption>图 1 · 固定状态机</figcaption><ol class="flow"><li>开始</li><li>检索</li><li>计算</li><li>校验</li><li>输出</li></ol><p class="branch-label">校验失败时的分支</p><ol class="flow flow-branch"><li>校验</li><li>失败重试</li><li>计算</li></ol></figure>
+<div class="screenshot" data-fill="screenshot-agent-log">图 2 · 运行日志页（界面截图）</div>
+<section class="platform-review" id="platform-review"><h3>开放平台横评</h3><p>2026.07 – 2026.08，我用同一批任务测了 6 个平台 × 6 个维度。单次成本差 20 倍，最终选 C。</p><div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="platform-table">
+        <table>
+          <caption id="platform-table">表 3 · 六平台横评（1 分最低，5 分最高）</caption>
+          <thead><tr><th scope="col">平台</th><th scope="col">易用性</th><th scope="col">工具生态</th><th scope="col">成本</th><th scope="col">可控性</th><th scope="col">稳定性</th><th scope="col">单次成本</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">A</th><td>5</td><td>5</td><td>2</td><td>4</td><td>5</td><td>¥0.42</td></tr>
+          <tr><th scope="row">B</th><td>4</td><td>3</td><td>4</td><td>3</td><td>4</td><td>¥0.09</td></tr>
+          <tr><th scope="row">C</th><td>4</td><td>4</td><td>3</td><td>4</td><td>3</td><td>¥0.18</td></tr>
+          <tr><th scope="row">D</th><td>3</td><td>2</td><td>5</td><td>2</td><td>3</td><td>¥0.02</td></tr>
+          <tr><th scope="row">E</th><td>4</td><td>3</td><td>4</td><td>5</td><td>4</td><td>¥0.11</td></tr>
+          <tr><th scope="row">F</th><td>2</td><td>2</td><td>5</td><td>1</td><td>2</td><td>¥0.03</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">成本一项分数越高越便宜；单次成本为同批任务实测均值，最高与最低相差 20 倍。最终选 C：够用、可控、不是最贵的那个。</p>
+    </div></section>
+</section>
+<section class="case-section" id="deliverables">
+<h2>交付物</h2>
+<ul class="outputs"><li>状态机图与三个工具的函数说明</li><li>30 组任务清单 CSV：编号、任务、预期结论、实际结论、步数</li><li>运行日志样例：每组每一步的输入输出</li><li>六平台横评矩阵与选型结论</li></ul>
+</section>
+<section class="case-section" id="reflection">
+<h2>判断与反思</h2>
+<p>最大的收获不是成功率，是「自由度要按需要给」。第一版把所有决策交给模型，看起来最灵活，实际上最容易原地打转；写死流程之后反而更能干成事。这条经验后来直接影响了我在答疑机器人里加的那条硬规则：宁可少答，也别乱答。</p>
+<p>可观测性比成功率更重要。我在每一步都落盘输出文件，所以 T-19 那个单位错位的 bug 才能一眼定位；如果只看最终结论，它会表现成一个「偶尔算错」的玄学问题。</p>
+<p>局限：30 组是我自己出的任务，难度分布偏中；换一批更难的题，90% 这个数一定会掉。</p>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <p>李天宇 · 华东理工大学 计算机科学与技术 · 2028 届</p>
+      <p class="contact">3184389253@qq.com</p>
+    </div>
+  </footer>
+</body>
+</html>

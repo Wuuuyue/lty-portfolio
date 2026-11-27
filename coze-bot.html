@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="180 条 FAQ、308 次答疑，人工改写率从 34% 降到 12%">
+  <title>课程答疑机器人 · 李天宇</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>李天宇<span class="brand-note">作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#works">项目</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="project-hero dark">
+      <div class="wrap">
+        <a class="back" href="index.html#works">← 项目索引</a>
+        <h1>课程答疑机器人</h1>
+        <p class="lead">课程群提问集中在下课前两小时，助教只有两个。做了一套 FAQ 加机器人的答疑流程之后，308 次答疑里 196 次直接命中、人工改写从 34% 降到 12%，我每周花的时间从 9 小时降到 3 小时。</p>
+      </div>
+    </section>
+    <div class="wrap case-layout">
+      <aside class="case-rail">
+        <dl class="project-meta"><div><dt>时间</dt><dd>2026.04 – 2026.06</dd></div><div><dt>角色</dt><dd>独立完成</dd></div><div><dt>工具</dt><dd>Coze · 知识库 · 抽检评分表 · 周报</dd></div></dl>
+        <nav class="toc" aria-label="本页目录"><a href="#context">背景与约束</a><a href="#method">我做了什么</a><a href="#data">数据</a><a href="#deliverables">交付物</a><a href="#reflection">判断与反思</a></nav>
+      </aside>
+      <article class="case-content" aria-label="项目详情">
+        <section class="case-section" id="context">
+<h2>背景与约束</h2>
+<p>三个课程群共 103 名学员，提问高度集中：下课前两小时与作业截止前一晚。两个助教轮流回，同一个问题一周能被问八遍。</p>
+<p>约束：一，不能答错——课程内容答错比不答更伤；二，助教没时间做复杂的知识库维护，补录流程必须能在十分钟内做完；三，要能看出「哪类问题机器人答不了」，否则永远不知道下一步该补什么。</p>
+</section>
+<section class="case-section" id="method">
+<h2>我做了什么</h2>
+<p>FAQ 180 条，分三类：概念定义（哪些是必考的说法）、作业步骤（第几步该做什么）、工具报错（环境、版本、路径）。三类写法不同——概念类要精确，步骤类要编号，报错类要先问环境。</p>
+<p>抽检 100 条，5 项评分：答案对不对、有没有跑题、格式是否可用、语气是否合适、是否本该转人工。每项 0–2 分。抽检不是为了打分，是为了找出「系统性问题」而不是「个别错答」。</p>
+<p>未命中日志闭环：每一条没命中的问题都记下来，每周归并一次，同类问题超过 3 次就补进知识库。7 期周报记录了这一周补了什么、哪类还在漏。</p>
+<aside class="callout"><h3>第一次失败</h3><p>一开始的目标是「什么都能答」，命中率确实上去了，但答错的比例也跟着上去——抽检第 2 期发现，被判定「本该转人工」的比例高达 21%。后来加了一条硬规则：匹配置信度低于阈值就直接回「这个我转给助教」。答得少了，但错的少了。</p></aside>
+<p>改完之后：308 次答疑里命中 FAQ 196 条（63.6%），人工改写 105 条（34.1%），其中后三周人工改写降到 12%。</p>
+</section>
+<section class="case-section" id="data">
+<h2>数据</h2>
+<div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="data-table-1">
+        <table>
+          <caption id="data-table-1">表 1 · 308 次答疑的分布</caption>
+          <thead><tr><th scope="col">指标</th><th scope="col">数值</th><th scope="col">算法</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">答疑总条数</th><td>308 条</td><td>按答疑编号计，去重后</td></tr>
+          <tr><th scope="row">命中 FAQ</th><td>196 条</td><td>63.6%</td></tr>
+          <tr><th scope="row">未命中 / 需人工</th><td>112 条</td><td>36.4%，全部记入未命中日志</td></tr>
+          <tr><th scope="row">人工改写</th><td>105 条</td><td>34.1%，含未命中与命中但表述不合适</td></tr>
+          <tr><th scope="row">后三周人工改写</th><td>12%</td><td>加硬规则之后</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">命中率与人工改写率不是互补关系：有 27 条命中了 FAQ 但生成的话术不合适，仍被人工改写。</p>
+    </div>
+<div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="data-table-2">
+        <table>
+          <caption id="data-table-2">表 2 · 抽检评分（100 条，5 项 × 0–2 分）</caption>
+          <thead><tr><th scope="col">评分项</th><th scope="col">第 2 期均值</th><th scope="col">第 6 期均值</th><th scope="col">说明</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">答案对不对</th><td>1.42</td><td>1.81</td><td>最关键的一项</td></tr>
+          <tr><th scope="row">有没有跑题</th><td>1.51</td><td>1.86</td><td>答非所问最容易被学生追问</td></tr>
+          <tr><th scope="row">格式是否可用</th><td>1.30</td><td>1.74</td><td>要不要带步骤编号</td></tr>
+          <tr><th scope="row">语气是否合适</th><td>1.66</td><td>1.79</td><td>课程群不用太客气，也不用太硬</td></tr>
+          <tr><th scope="row">本该转人工</th><td>1.16</td><td>1.72</td><td>分数越高说明越少越界</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">每项满分 2 分。第 2 期到第 6 期之间做的唯一改动是加置信度阈值，其余不变。</p>
+    </div>
+<div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="data-table-3">
+        <table>
+          <caption id="data-table-3">表 3 · 7 期周报补录情况</caption>
+          <thead><tr><th scope="col">期次</th><th scope="col">新增 FAQ</th><th scope="col">主要补什么</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">第 1–2 期</th><td>24 条</td><td>环境配置报错</td></tr>
+          <tr><th scope="row">第 3–4 期</th><td>18 条</td><td>作业第 3 步的具体操作</td></tr>
+          <tr><th scope="row">第 5–6 期</th><td>12 条</td><td>课程概念的口语化说法</td></tr>
+          <tr><th scope="row">第 7 期</th><td>6 条</td><td>只剩零星长尾</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">新增条数逐期递减，说明知识库在收敛；如果一直很高，说明入口的提问方式有问题，不是知识库不够。</p>
+    </div>
+<figure class="flow-figure"><figcaption>图 1 · 答疑闭环</figcaption><ol class="flow"><li>学生提问</li><li>匹配 FAQ</li><li>命中 → 回复</li><li>未命中 → 记日志</li><li>每周归并</li><li>补进知识库</li></ol></figure>
+<div class="screenshot" data-fill="screenshot-coze-review">图 2 · 抽检评分表（界面截图）</div>
+</section>
+<section class="case-section" id="deliverables">
+<h2>交付物</h2>
+<ul class="outputs"><li>180 条 FAQ 知识库（三类分写）</li><li>抽检评分表：100 条 × 5 项</li><li>未命中日志与 7 期周报</li><li>转人工规则：什么情况必须交给助教</li></ul>
+</section>
+<section class="case-section" id="reflection">
+<h2>判断与反思</h2>
+<p>最重要的决定是「允许它说不会」。追求命中率的阶段，机器人答得很勤，但错的也勤；加了转人工阈值之后，命中率反而没有被拉低多少，而「本该转人工」这一项从 1.16 涨到 1.72。用户不会因为「转人工」生气，但会因为答错而不再信任。</p>
+<p>周报里我盯的指标不是「答了多少」，是「新增 FAQ 条数是否在降」。补录条数一直高，说明问题不在知识库，在提问入口——学生不知道该怎么说清自己的问题。</p>
+<p>局限：308 条只覆盖一门课；抽检是我一个人打的，没有第二人复核；「命中」的判定偏宽松，把「部分相关」也算进去了。</p>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <p>李天宇 · 华东理工大学 计算机科学与技术 · 2028 届</p>
+      <p class="contact">3184389253@qq.com</p>
+    </div>
+  </footer>
+</body>
+</html>

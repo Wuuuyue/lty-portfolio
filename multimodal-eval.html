@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="60 组提示词测下来：中文短指令 15 组只有 5 组能用">
+  <title>多模态能力边界实测 · 李天宇</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>李天宇<span class="brand-note">作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#works">项目</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="project-hero dark">
+      <div class="wrap">
+        <a class="back" href="index.html#works">← 项目索引</a>
+        <h1>多模态能力边界实测</h1>
+        <p class="lead">要给一个内容工具选生图能力，我不想靠「看起来还行」。60 组测下来最反直觉的结论是：中文越短越差——15 组不超过 6 个字的指令只有 5 组可用；而人像出图 47 张里有 18 张带肢体或五官错误。</p>
+      </div>
+    </section>
+    <div class="wrap case-layout">
+      <aside class="case-rail">
+        <dl class="project-meta"><div><dt>时间</dt><dd>2026.05 – 2026.06</dd></div><div><dt>角色</dt><dd>独立完成</dd></div><div><dt>工具</dt><dd>四类提示词各 15 组 · 二元判定标准 · 5 人试用</dd></div></dl>
+        <nav class="toc" aria-label="本页目录"><a href="#context">背景与约束</a><a href="#method">我做了什么</a><a href="#data">数据</a><a href="#deliverables">交付物</a><a href="#reflection">判断与反思</a></nav>
+      </aside>
+      <article class="case-content" aria-label="项目详情">
+        <section class="case-section" id="context">
+<h2>背景与约束</h2>
+<p>要做的事很简单：在几个候选模型里选一个，给一个内容工具用。麻烦在于「选哪个」这件事没法靠感觉——不同模型的差别不在整体水平，在特定类型上：有的中文长描述很强，短指令就乱；有的整体好看，人像手指全错。</p>
+<p>约束：一，不允许只看几张样图就下结论；二，判定标准必须是别人能复现的，不能是「我觉得好不好看」；三，测试量要小到我自己一个人能在两周内跑完，但又要够看出趋势。</p>
+</section>
+<section class="case-section" id="method">
+<h2>我做了什么</h2>
+<p>四类各 15 组，共 60 组：中文短指令（≤6 字）、中文长描述、英文提示词、人像。</p>
+<p>定「可用」的三条硬标准：主体对（该出现的东西都出现、不跑偏）、文字不乱（画面里的中文字能认）、无肢体错误（手指数量、关节方向）。三条全过才算可用，一条不过就算不可用。</p>
+<aside class="callout"><h3>第一次失败</h3><p>第一轮我只记「好不好看」，1 到 5 分主观打分。结果同一批图，我和另一个人打出来的平均分差 4 分（满分 20），且分歧集中在「构图好看但主体跑偏」的图上。这说明我测的不是模型能力，是我的审美。改成三条标准逐条打勾之后，两次评分完全一致。</p></aside>
+<p>人像这一项额外统计了出图张数：15 组共出图 47 张，其中 18 张有肢体或五官错误，失效率 38%；跑完一组平均需要 2.4 轮出图才能得到一张可用的。</p>
+<p>还做了 5 人试用：同一批任务在两版流程下各跑一次，能独立完成的人从 2 人变成 4 人——差别只在于把空白输入框换成了预填内容的模板。</p>
+</section>
+<section class="case-section" id="data">
+<h2>数据</h2>
+<div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="data-table-1">
+        <table>
+          <caption id="data-table-1">表 1 · 四类提示词的可用率</caption>
+          <thead><tr><th scope="col">类别</th><th scope="col">组数</th><th scope="col">可用</th><th scope="col">可用率</th><th scope="col">典型问题</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">中文短指令（≤6 字）</th><td>15</td><td>5</td><td>33%</td><td>主体丢失，模型自行补全了没说出口的东西</td></tr>
+          <tr><th scope="row">中文长描述</th><td>15</td><td>11</td><td>73%</td><td>细节互相冲突时只实现一半</td></tr>
+          <tr><th scope="row">英文提示词</th><td>15</td><td>10</td><td>67%</td><td>风格稳定，但中文元素（招牌、书名）变形</td></tr>
+          <tr><th scope="row">人像</th><td>15</td><td>9</td><td>60%</td><td>手指数量、关节方向、左右眼不一致</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">可用 = 主体对、文字不乱、无肢体错误三条全过。人像一列按「组」计：一组内出多张图，取最好一张判定。</p>
+    </div>
+<div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="data-table-2">
+        <table>
+          <caption id="data-table-2">表 2 · 人像专项</caption>
+          <thead><tr><th scope="col">指标</th><th scope="col">数值</th><th scope="col">算法</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">出图总张数</th><td>47 张</td><td>15 组累计</td></tr>
+          <tr><th scope="row">失效张数</th><td>18 张</td><td>存在肢体或五官错误</td></tr>
+          <tr><th scope="row">失效率</th><td>38%</td><td>18 ÷ 47</td></tr>
+          <tr><th scope="row">平均出图轮数</th><td>2.4 轮</td><td>47 ÷ 15 组取整前均值</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">失效率按「张」算而不按「组」算，因为一组里往往前几张废、最后一张能用，按组算会把问题藏起来。</p>
+    </div>
+<div class="table-block">
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="data-table-3">
+        <table>
+          <caption id="data-table-3">表 3 · 5 人试用对比</caption>
+          <thead><tr><th scope="col">版本</th><th scope="col">能独立完成人数</th><th scope="col">说明</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">v1 空白输入框</th><td>2 / 5</td><td>三人卡在「不知道该写什么」</td></tr>
+          <tr><th scope="row">v2 预填内容的模板</th><td>4 / 5</td><td>同一批任务，只换了入口</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">完成 = 不看帮助文档、一次任务内做出可用结果；超时 5 分钟算未完成。</p>
+    </div>
+<figure class="flow-figure"><figcaption>图 1 · 四类可用率</figcaption><ul class="bars"><li><span>中文短指令</span><span class="bar-track" aria-hidden="true"><span style="--value: 33%"></span></span><strong>33%</strong></li><li><span>中文长描述</span><span class="bar-track" aria-hidden="true"><span style="--value: 73%"></span></span><strong>73%</strong></li><li><span>英文提示词</span><span class="bar-track" aria-hidden="true"><span style="--value: 67%"></span></span><strong>67%</strong></li><li><span>人像</span><span class="bar-track" aria-hidden="true"><span style="--value: 60%"></span></span><strong>60%</strong></li></ul></figure>
+<div class="screenshot" data-fill="screenshot-multimodal-wall">图 2 · 对照墙（界面截图）</div>
+</section>
+<section class="case-section" id="deliverables">
+<h2>交付物</h2>
+<ul class="outputs"><li>60 组提示词清单：类别、原文、出图轮数、三条标准逐项判定</li><li>人像专项统计表：47 张图的失效类型标注</li><li>判定标准文档：什么叫「可用」，怎么写才不靠审美</li><li>选型结论：按任务类型分档推荐，而不是选一个全能模型</li></ul>
+</section>
+<section class="case-section" id="reflection">
+<h2>判断与反思</h2>
+<p>最有用的一条结论不是「哪个模型好」，而是「中文短指令不能用生图」。这条直接变成了产品决策：输入入口给模板，不给空白框——因为模型接不住六个字里的隐含信息。</p>
+<p>「主体跑偏但构图好看」这类图最危险：主观打分时它得分高，三条标准下它直接不及格。如果我没把标准写死，选型结论很可能是反的。</p>
+<p>局限：每类 15 组，样本小，只能看趋势；只有我一个人标注，没有第二人复核一致性（除了那次主观打分翻车）。人像以外的类别没有统计出图轮数。</p>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <p>李天宇 · 华东理工大学 计算机科学与技术 · 2028 届</p>
+      <p class="contact">3184389253@qq.com</p>
+    </div>
+  </footer>
+</body>
+</html>
